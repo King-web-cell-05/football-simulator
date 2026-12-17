@@ -894,6 +894,8 @@ FootballSim uses environment-based configuration.
 | Variable | Purpose |
 |---|---|
 | `FOOTBALLSIM_API_URL` | Server-side ASP.NET Core API base URL |
+| `FOOTBALLSIM_PROXY_SECRET` | Server-side secret, at least 32 characters, that lets the API rate limit each visitor separately. Must equal the backend's `Proxy__SharedSecret`. Never prefix it with `NEXT_PUBLIC_` |
+| `CSRF_ALLOWED_ORIGINS` | Extra origins, comma separated, allowed to send write requests. Same-origin requests are always allowed |
 | `NEXT_PUBLIC_SITE_URL` | Public URL of the frontend application |
 
 Example production configuration:
@@ -913,6 +915,7 @@ The backend requires appropriate configuration for:
 - JWT issuer and audience settings, where applicable.
 - Allowed frontend origins.
 - Email verification delivery.
+- `Proxy__SharedSecret`, matching the frontend's `FOOTBALLSIM_PROXY_SECRET`.
 - Production environment settings.
 
 Use the configuration keys defined in your actual ASP.NET Core application.

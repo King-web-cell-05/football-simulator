@@ -1,6 +1,8 @@
 
 import { NextRequest, NextResponse } from "next/server";
 
+import { clientIpHeaders } from "@/lib/security/client-ip";
+
 export async function POST(request: NextRequest) {
   const baseUrl = process.env.FOOTBALLSIM_API_URL;
 
@@ -46,6 +48,7 @@ export async function POST(request: NextRequest) {
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
+          ...clientIpHeaders(request),
         },
         body: JSON.stringify({
           email: payload.email.trim().toLowerCase(),

@@ -53,9 +53,22 @@ export async function PUT(request: NextRequest) {
       };
     }
 
-    return NextResponse.json(payload, {
+    const result = NextResponse.json(payload, {
       status: response.status,
     });
+
+    if (response.ok) {
+      // The backend revoked every session, including this one.
+      result.cookies.set("footballsim_session", "", {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+        path: "/",
+        maxAge: 0,
+      });
+    }
+
+    return result;
   } catch (error) {
     console.error("Password API connection error:", error);
 

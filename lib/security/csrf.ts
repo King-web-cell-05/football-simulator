@@ -49,7 +49,16 @@ export function validateCsrfOrigin(
 
   const requestOrigin = normalizeOrigin(origin);
 
-  if (!requestOrigin || !allowedOrigins.includes(requestOrigin)) {
+  // A page on another site cannot change the Host header its visitor's
+  // browser sends, so a matching host means the request is same-origin.
+  const isSameOrigin =
+    requestOrigin !== null &&
+    new URL(requestOrigin).host === request.headers.get("host");
+
+  if (
+    !requestOrigin ||
+    (!isSameOrigin && !allowedOrigins.includes(requestOrigin))
+  ) {
     return NextResponse.json(
       { message: "Request origin is not allowed." },
       { status: 403 }

@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import {
   Bell,
   ChevronRight,
@@ -107,6 +108,8 @@ function Toggle({
 }
 
 export default function Settings() {
+  const router = useRouter();
+
   // DESKTOP ACTIVE SECTION
   const [activeTab, setActiveTab] =
     useState<SettingsTab>("profile");
@@ -357,10 +360,9 @@ export default function Settings() {
       setShowCurrentPassword(false);
       setShowNewPassword(false);
 
-      notify(
-        data.message || "Password updated successfully.",
-        "success"
-      );
+      // The change revoked every session, including this one.
+      router.replace("/login");
+      router.refresh();
     } catch (error) {
       notify(
         error instanceof Error

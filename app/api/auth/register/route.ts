@@ -1,6 +1,8 @@
 
 import { NextRequest, NextResponse } from "next/server";
 
+import { clientIpHeaders } from "@/lib/security/client-ip";
+
 
 const REGISTER_TIMEOUT_MS = 50_000;
 
@@ -71,6 +73,7 @@ export async function POST(request: NextRequest) {
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
+          ...clientIpHeaders(request),
         },
         body: JSON.stringify({
           fullName: body.fullName.trim(),
